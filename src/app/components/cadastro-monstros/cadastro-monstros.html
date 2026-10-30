@@ -1,0 +1,12 @@
+<form [formGroup]="formMonstro">
+    <div class="mb-3">
+        <input type="text" formControlName="nome">
+        <input type="number" formControlName="level">
+        <label for="nome" class="form-label">Nome:</label>
+        <input type="text" id="nome" formControlName="nome" class="form-control" required>
+
+    <button type="submit" [disabled]="formMonstro.invalid">
+        Cadastrar
+    </button>
+    </div>
+</form>
