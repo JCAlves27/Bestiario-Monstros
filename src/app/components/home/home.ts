@@ -1,13 +1,25 @@
-import { Component } from '@angular/core';
-import { inject } from '@angular/core';
-import { ConfiguracaoServices } from '../../services/configuracao-services';
+import { Component, inject } from '@angular/core';
+import { MonstroService } from '../../services/monstros';
+import { RouterLink } from '@angular/router';
 
 @Component({
-selector: 'app-home',
-imports: [],
-templateUrl: './home.html',
-styleUrl: './home.css'
+  imports: [RouterLink],
+  selector: 'app-home',
+  templateUrl: './home.html',
+  styleUrl: './home.css'
 })
 export class Home {
-itemService = inject(ConfiguracaoServices);
+remover(arg0: number|undefined) {
+throw new Error('Method not implemented.');
+}
+  private monstroService = inject(MonstroService);
+
+  monstros = this.monstroService.monstros;
+  total = this.monstroService.total;
+
+  removerMonstro(id: number | undefined) {
+    if (id !== undefined) {
+      this.monstroService.removerMonstro(id);
+    }
+  }
 }

@@ -1,9 +1,23 @@
-<nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
-<div class="container">
-<a class="navbar-brand" href="#">Bestiário de Monstros</a>
-<ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="#">Monstros</a></li>
-<li class="nav-item"><a class="nav-link" href="#">Sobre</a></li>
-</ul>
-</div>
+<nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">Bestiário de Monstros</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" routerLink="/">Início</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/monstros/novo">Novo Monstro</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/cartas">Cartas</a>
+        </li>
+      </ul>
+    </div>
+  </div>
 </nav>
