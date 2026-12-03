@@ -1,59 +1,39 @@
-# BestiarioMonstros
+#Tema: Bestiário de Monstros de D&D
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.5.
+O Bestiário é um sistema onde o usuário pode criar seus próprios monstros e, para cada monstro, gerar cartas que representam variações ou etapas evolutivas dele. Cada carta tem raridade, poder e pode ser marcada como favorita. Com isso podemos dizer que temos um relacionamento 1:N — um Monstro pode ter várias Cartas, e cada Carta pertence a um único Monstro.
 
-## Development server
+#ENTIDADES
 
-To start a local development server, run:
+Entidade 1: Monstro [Lado 1]
+- Atributos:
+id: number;
+nome: string;
+desafio: number;
+tipo: TipoMonstro;
+raridade: Raridade;
 
-```bash
-ng serve
-```
+Entidade 2: Carta [Lado N]
+- Atributo:
+id?: number;
+nome: string;
+raridade: Raridade;
+poder: number;
+favorito: boolean;
+monstroId: number;
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
+Médias usadas para o nivel de desafios baseado na raridade
+- Níveis 1 a 4 — Comum)
+- Níveis 5 a 10 — Incomum
+- Níveis 11 a 15 — Raro
+- Níveis 15 a 20 — Heroico
+- Nivel 20 + — Lendario
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+#Funcionalidades adicionais:
 
-```bash
-ng generate component component-name
-```
+Favoritar a carta e filtrar por Raridade.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+#Biblioteca Externa:
+- @ngxpert/hot-toast
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Será usada para substituir as caixas de mensagens que terão na hora de adicionar, remover, editar e todas as funcionalidades restantes.
