@@ -8,13 +8,16 @@ export class MonstroService {
 
   private monstroSignal = signal<Monstro[]>([]);
   monstros = this.monstroSignal.asReadonly();
-
   total = computed(() => this.monstroSignal().length);
 
   constructor() {
     this.dbService.monstros.toArray().then((lista) => {
       this.monstroSignal.set(lista);
     });
+  }
+
+  buscarPorId(id: number): Promise<Monstro | undefined> {
+    return this.dbService.monstros.get(id);
   }
 
   adicionarMonstro(novoMonstro: Monstro) {
@@ -24,9 +27,17 @@ export class MonstroService {
     });
   }
 
-  removerMonstro(id: number){
+  atualizarMonstro(id: number, monstroAtualizado: Monstro) {
+    return this.dbService.monstros.update(id, monstroAtualizado).then(() => {
+      this.monstroSignal.update((lista) =>
+        lista.map((m) => (m.id === id ? { ...m, ...monstroAtualizado } : m))
+      );
+    });
+  }
+
+  removerMonstro(id: number) {
     return this.dbService.monstros.delete(id).then(() => {
-      this.monstroSignal.update((lista) => lista.filter((monstro) => monstro.id !== id));
+      this.monstroSignal.update((lista) => lista.filter((m) => m.id !== id));
     });
   }
 }

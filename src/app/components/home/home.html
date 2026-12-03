@@ -1,44 +1,55 @@
 <div class="container my-3">
   <h2 class="text-center">Bem-vindo ao Bestiário</h2>
 
-  <div class="d-flex justify-content-end gap-2">
-    <span class="badge bg-primary me-2">
-      <a routerLink="/monstros/novo" class="btn btn-primary">Cadastrar Novo Monstro</a>
-    </span>
+  <div class="d-flex justify-content-end gap-2 mb-3">
+    <a routerLink="/monstros/novo" class="btn btn-primary">Cadastrar Novo Monstro</a>
   </div>
 
   @if (monstros().length === 0) {
-  <div class="alert alert-info text-center">
-    <p>Nenhum monstro cadastrado ainda.</p>
-  </div>
+    <div class="alert alert-info text-center">
+      <p>Nenhum monstro cadastrado ainda.</p>
+    </div>
   } @else {
-  <table class="table table-striped align-right">
-    <thead>
-      <tr>
-        <th>Nome</th>
-        <th>Desafio</th>
-        <th>Tipo</th>
-        <th>Raridade</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (m of monstros(); track m.id) {
-      <tr>
-        <th>{{ m.nome }}</th>
-        <th>{{ m.desafio }}</th>
-        <th>{{ m.tipo }}</th>
-        <th>{{ m.raridade }}</th>
-        <td>
-          <a class="btn btn-sm btn-outline-primary me-1" [routerLink]="['/Monstros', m.id, 'editar']">
-            Editar
-          </a>
-          <button class="btn btn-sm btn-outline-danger" (click)="removerMonstro(m.id)">
-            Remover
-          </button>
-        </td>
-      </tr>
-      }
-    </tbody>
-  </table>
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Desafio</th>
+          <th>Tipo</th>
+          <th>Raridade</th>
+          <th class="text-center">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (m of monstros(); track m.id) {
+          <tr>
+            <td>{{ m.nome }}</td>
+            <td>{{ m.desafio }}</td>
+            <td>{{ m.tipo }}</td>
+            <td>
+              <span class="badge" [ngClass]="CorRaridade(m.raridade)">
+                {{ m.raridade }}
+              </span>
+            </td>
+            <td class="text-center">
+              <button class="btn btn-sm me-2" 
+                      [ngClass]="cartaService.verificarSeFoiFavoritado(m.id!) ? 'btn-warning' : 'btn-outline-warning'"
+                      (click)="favoritar(m)" 
+                      title="Favoritar Monstro">
+                ⭐
+              </button>
+
+              <a [routerLink]="['/monstros', m.id, 'editar']" class="btn btn-outline-secondary btn-sm me-2">
+                Editar
+              </a>
+              
+              <button class="btn btn-sm btn-outline-danger" (click)="removerMonstro(m.id)">
+                Remover
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
   }
 </div>
