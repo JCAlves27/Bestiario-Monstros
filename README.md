@@ -1,6 +1,6 @@
 **Tema: Bestiário de Monstros de D&D**
 
-O Bestiário é um sistema onde o usuário pode criar seus próprios monstros e, para cada monstro, gerar cartas que representam variações ou etapas evolutivas dele. Cada carta tem raridade, poder e pode ser marcada como favorita. Com isso podemos dizer que temos um relacionamento 1:N — um Monstro pode ter várias Cartas, e cada Carta pertence a um único Monstro.
+O Bestiário é um sistema onde o usuário pode criar seus próprios monstros e, para cada monstro, gerar cartas que representam variações ou etapas evolutivas dele. Cada carta tem raridade, poder e pode ser marcada como favorita. Com isso podemos dizer que temos um relacionamento 1:N — um Monstro pode ter várias Cartas.
 
 **ENTIDADES**
 
