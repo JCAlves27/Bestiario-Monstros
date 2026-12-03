@@ -4,22 +4,24 @@ O Bestiário é um sistema onde o usuário pode criar seus próprios monstros e,
 
 #ENTIDADES
 
-Entidade 1: Monstro [Lado 1]
-- Atributos:
-id: number;
-nome: string;
-desafio: number;
-tipo: TipoMonstro;
-raridade: Raridade;
+**Entidade 1: Monstro [Lado 1]**
 
-Entidade 2: Carta [Lado N]
-- Atributo:
-id?: number;
-nome: string;
-raridade: Raridade;
-poder: number;
-favorito: boolean;
-monstroId: number;
+Atributos:
+- `id`: number
+- `nome`: string
+- `desafio`: number
+- `tipo`: TipoMonstro
+- `raridade`: Raridade
+
+**Entidade 2: Carta [Lado N]**
+
+Atributos:
+- `id?`: number
+- `nome`: string
+- `raridade`: Raridade
+- `poder`: number
+- `favorito`: boolean
+- `monstroId`: number
 
 
 Médias usadas para o nivel de desafios baseado na raridade
