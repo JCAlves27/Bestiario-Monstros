@@ -1,8 +1,8 @@
-**Tema: Bestiário de Monstros de D&D
+**Tema: Bestiário de Monstros de D&D**
 
 O Bestiário é um sistema onde o usuário pode criar seus próprios monstros e, para cada monstro, gerar cartas que representam variações ou etapas evolutivas dele. Cada carta tem raridade, poder e pode ser marcada como favorita. Com isso podemos dizer que temos um relacionamento 1:N — um Monstro pode ter várias Cartas, e cada Carta pertence a um único Monstro.
 
-**ENTIDADES
+**ENTIDADES**
 
 **Entidade 1: Monstro [Lado 1]**
 
@@ -31,11 +31,11 @@ Médias usadas para o nivel de desafios baseado na raridade
 - Níveis 15 a 20 — Heroico
 - Nivel 20 + — Lendario
 
-**Funcionalidades adicionais:
+**Funcionalidades adicionais:**
 
 Favoritar a carta e filtrar por Raridade.
 
-**Biblioteca Externa:
+**Biblioteca Externa:**
 - @ngxpert/hot-toast
 
 Será usada para substituir as caixas de mensagens que terão na hora de adicionar, remover, editar e todas as funcionalidades restantes.
